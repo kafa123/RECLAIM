@@ -1,9 +1,99 @@
-package com.example.reclaim.navigation
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Analytics
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.ui.graphics.vector.ImageVector
+package com.kafabih.reclaim.core.navigation
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.reclaim.feature.PlaceHolderScreen
+import com.example.reclaim.navigation.Screen
+
+import com.kafabih.reclaim.feature.dashboard.DashboardScreen
+
+@Composable
+fun ReclaimApp() {
+    val navController = rememberNavController()
+
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+
+    Scaffold(
+        bottomBar = {
+            NavigationBar {
+                Screen.bottomNavigationItems.forEach { screen ->
+
+                    val selected = currentDestination
+                        ?.hierarchy
+                        ?.any { it.route == screen.route } == true
+
+                    NavigationBarItem(
+                        selected = selected,
+                        onClick = {
+                            navController.navigate(screen.route) {
+                                popUpTo(
+                                    navController.graph.findStartDestination().id
+                                ) {
+                                    saveState = true
+                                }
+
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        icon = {
+                            androidx.compose.material3.Icon(
+                                imageVector = screen.icon,
+                                contentDescription = screen.label
+                            )
+                        },
+                        label = {
+                            Text(text = screen.label)
+                        }
+                    )
+                }
+            }
+        }
+    ) { innerPadding ->
+
+        NavHost(
+            navController = navController,
+            startDestination = Screen.Home.route,
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable(Screen.Home.route) {
+                DashboardScreen()
+            }
+
+            composable(Screen.Habits.route) {
+                PlaceHolderScreen(
+                    title = "Habits",
+                    description = "Your daily habits will appear here."
+                )
+            }
+
+            composable(Screen.Analytics.route) {
+                PlaceHolderScreen(
+                    title = "Analytics",
+                    description = "Your progress statistics will appear here."
+                )
+            }
+
+            composable(Screen.Profile.route) {
+                PlaceHolderScreen(
+                    title = "Profile",
+                    description = "Your character and settings will appear here."
+                )
+            }
+        }
+    }
+}

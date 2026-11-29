@@ -32,5 +32,13 @@ sealed class Screen(
         label = "Profile",
         icon = Icons.Outlined.Person
     )
+    companion object{
+        val bottomNavigationItems = listOf(
+            Home,
+            Habits,
+            Analytics,
+            Profile
+        )
+    }
 
 }
