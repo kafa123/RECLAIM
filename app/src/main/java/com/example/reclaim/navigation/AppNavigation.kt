@@ -19,6 +19,7 @@ import com.example.reclaim.feature.PlaceHolderScreen
 import com.example.reclaim.navigation.Screen
 
 import com.kafabih.reclaim.feature.dashboard.DashboardScreen
+import com.kafabih.reclaim.feature.habits.HabitScreen
 
 @Composable
 fun ReclaimApp() {
@@ -75,10 +76,7 @@ fun ReclaimApp() {
             }
 
             composable(Screen.Habits.route) {
-                PlaceHolderScreen(
-                    title = "Habits",
-                    description = "Your daily habits will appear here."
-                )
+                HabitScreen()
             }
 
             composable(Screen.Analytics.route) {
