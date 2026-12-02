@@ -1,6 +1,7 @@
 
 package com.kafabih.reclaim.feature.dashboard
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,9 +24,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.reclaim.R
 import com.kafabih.reclaim.core.ui.theme.ReclaimTheme
+import androidx.compose.foundation.Canvas
+
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
 
 @Composable
 fun DashboardScreen() {
@@ -66,43 +75,120 @@ fun DashboardScreen() {
         }
 
         // Character Area
+
+// Character Area
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(340.dp),
+                .height(460.dp),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
+                containerColor = Color(0xFF101713)
             )
         ) {
             Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                Color(0xFF172B20),
+                                Color(0xFF101C17),
+                                Color(0xFF0B120F)
+                            )
+                        )
+                    )
             ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Text(
-                        text = "EIRA",
-                        style = MaterialTheme.typography.headlineLarge,
-                        color = MaterialTheme.colorScheme.primary
+                // Emerald magical glow and particles
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val center = Offset(
+                        x = size.width / 2,
+                        y = size.height * 0.48f
                     )
 
-                    Text(
-                        text = "Character artwork will appear here",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    // Main glow behind Eira
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                Color(0x5536C98F),
+                                Color(0x2236C98F),
+                                Color.Transparent
+                            ),
+                            center = center,
+                            radius = size.width * 0.65f
+                        ),
+                        radius = size.width * 0.65f,
+                        center = center
                     )
 
-                    Text(
-                        text = "Your companion is waiting.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.secondary
+                    // Secondary glow near the bottom
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                Color(0x3336C98F),
+                                Color.Transparent
+                            ),
+                            center = Offset(
+                                size.width / 2,
+                                size.height * 0.82f
+                            ),
+                            radius = size.width * 0.4f
+                        ),
+                        radius = size.width * 0.4f,
+                        center = Offset(
+                            size.width / 2,
+                            size.height * 0.82f
+                        )
                     )
+
+                    // Magical particles
+                    val particles = listOf(
+                        Offset(size.width * 0.13f, size.height * 0.43f),
+                        Offset(size.width * 0.20f, size.height * 0.61f),
+                        Offset(size.width * 0.82f, size.height * 0.35f),
+                        Offset(size.width * 0.87f, size.height * 0.55f),
+                        Offset(size.width * 0.17f, size.height * 0.76f),
+                        Offset(size.width * 0.78f, size.height * 0.78f),
+                        Offset(size.width * 0.29f, size.height * 0.23f),
+                        Offset(size.width * 0.72f, size.height * 0.20f)
+                    )
+
+                    particles.forEachIndexed { index, position ->
+                        drawCircle(
+                            color = Color(0xFF36C98F).copy(
+                                alpha = if (index % 2 == 0) 0.8f else 0.45f
+                            ),
+                            radius = if (index % 2 == 0) 2.5f else 1.7f,
+                            center = position
+                        )
+
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(
+                                    Color(0x6636C98F),
+                                    Color.Transparent
+                                ),
+                                center = position,
+                                radius = 12f
+                            ),
+                            radius = 12f,
+                            center = position
+                        )
+                    }
                 }
+
+                // Eira artwork
+                Image(
+                    painter = painterResource(id = R.drawable.eira_1),
+                    contentDescription = "Eira, your companion",
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(4.dp),
+                    contentScale = ContentScale.Fit
+                )
             }
         }
+
 
         // Character Growth
         Card(
@@ -118,18 +204,43 @@ fun DashboardScreen() {
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "CHARACTER GROWTH",
+                        text = "EIRA GROWTH",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
 
+                    Box(
+                        modifier = Modifier.background(
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            shape = RoundedCornerShape(24.dp)
+                        ).padding(horizontal = 12.dp,vertical = 8.dp)
+                    ) {
+                        Text(
+                            text = "SEED",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Text(
-                        text = "0 / 100 XP",
-                        style = MaterialTheme.typography.bodyMedium,
+                        text = "Character Exp",
+                        style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.secondary
+                    )
+                    Text(
+                        text = "0/100",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                 }
 
