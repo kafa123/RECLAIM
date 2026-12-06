@@ -1,5 +1,5 @@
 
-package com.kafabih.reclaim.core.navigation
+package com.example.reclaim.core.navigation
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.NavigationBar
@@ -16,10 +16,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.reclaim.feature.PlaceHolderScreen
+import com.example.reclaim.feature.dashboard.DashboardScreen
+import com.example.reclaim.feature.habits.HabitScreen
 import com.example.reclaim.navigation.Screen
 
-import com.kafabih.reclaim.feature.dashboard.DashboardScreen
-import com.kafabih.reclaim.feature.habits.HabitScreen
+
 
 @Composable
 fun ReclaimApp() {

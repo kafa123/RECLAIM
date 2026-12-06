@@ -1,4 +1,4 @@
-package com.kafabih.reclaim.core.ui.theme
+package com.example.reclaim.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

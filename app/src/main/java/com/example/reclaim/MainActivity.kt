@@ -11,8 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.kafabih.reclaim.core.navigation.ReclaimApp
-import com.kafabih.reclaim.core.ui.theme.ReclaimTheme
+import com.example.reclaim.core.navigation.ReclaimApp
+import com.example.reclaim.core.ui.theme.ReclaimTheme
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

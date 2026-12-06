@@ -1,5 +1,5 @@
 
-package com.kafabih.reclaim.feature.dashboard
+package com.example.reclaim.feature.dashboard
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

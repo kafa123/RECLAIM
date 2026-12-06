@@ -1,5 +1,5 @@
 
-package com.kafabih.reclaim.feature.habits
+package com.example.reclaim.feature.habits
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -279,7 +279,7 @@ fun HabitScreen() {
                                             text = { Text("Edit") },
                                             onClick = {
                                                 selectedHabitIndex = index
-                                                editHabitTitle = habit.title
+                                                    editHabitTitle = habit.title
                                                 editHabitDescription = habit.description
                                                 showEditHabitDialog = true
                                                 expanded = false
