@@ -2,10 +2,11 @@ package com.example.reclaim.data.local
 
 import androidx.room3.Database
 import androidx.room3.RoomDatabase
-import com.example.HabitEntity
-import com.example.HabitLogEntity
+
 import com.example.reclaim.data.local.dao.HabitDao
 import com.example.reclaim.data.local.dao.HabitLogDao
+import com.example.reclaim.data.local.entity.HabitEntity
+import com.example.reclaim.data.local.entity.HabitLogEntity
 
 
 @Database(

@@ -1,5 +1,5 @@
 
-package com.example..reclaim.data.local.entity
+package com.example.reclaim.data.local.entity
 
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey

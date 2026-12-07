@@ -29,12 +29,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.reclaim.R
-import com.kafabih.reclaim.core.ui.theme.ReclaimTheme
 import androidx.compose.foundation.Canvas
 
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
+import com.example.reclaim.core.ui.theme.ReclaimTheme
 
 @Composable
 fun DashboardScreen() {

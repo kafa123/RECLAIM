@@ -43,7 +43,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.kafabih.reclaim.core.ui.theme.ReclaimTheme
+import com.example.reclaim.core.ui.theme.ReclaimTheme
+
 
 private data class HabitUi(
     val title: String,
@@ -52,7 +53,7 @@ private data class HabitUi(
 )
 
 @Composable
-fun HabitScreen() {
+fun HabitScreen(viewModel: HabitViewModel) {
     val habits = remember {
         mutableStateListOf(
             HabitUi(
@@ -503,10 +504,3 @@ fun HabitScreen() {
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-private fun HabitScreenPreview() {
-    ReclaimTheme {
-        HabitScreen()
-    }
-}

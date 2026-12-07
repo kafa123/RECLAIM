@@ -8,23 +8,46 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.reclaim.data.local.DatabaseProvider
+import com.example.reclaim.data.repository.HabitRepository
 import com.example.reclaim.feature.PlaceHolderScreen
 import com.example.reclaim.feature.dashboard.DashboardScreen
 import com.example.reclaim.feature.habits.HabitScreen
+import com.example.reclaim.feature.habits.HabitViewModel
+import com.example.reclaim.feature.habits.HabitViewModelFactory
 import com.example.reclaim.navigation.Screen
-
-
 
 @Composable
 fun ReclaimApp() {
     val navController = rememberNavController()
+
+    // Mengambil Context aplikasi
+    val context = LocalContext.current
+
+    // Membuat atau mengambil instance database
+    val database = remember {
+        DatabaseProvider.getDatabase(context)
+    }
+
+    // Membuat repository untuk mengakses data habit
+    val habitRepository = remember {
+        HabitRepository(database.habitDao())
+    }
+
+    // Menyediakan HabitViewModel
+    val habitViewModel: HabitViewModel = viewModel(
+        factory = HabitViewModelFactory(habitRepository)
+    )
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -33,7 +56,6 @@ fun ReclaimApp() {
         bottomBar = {
             NavigationBar {
                 Screen.bottomNavigationItems.forEach { screen ->
-
                     val selected = currentDestination
                         ?.hierarchy
                         ?.any { it.route == screen.route } == true
@@ -66,7 +88,6 @@ fun ReclaimApp() {
             }
         }
     ) { innerPadding ->
-
         NavHost(
             navController = navController,
             startDestination = Screen.Home.route,
@@ -77,7 +98,7 @@ fun ReclaimApp() {
             }
 
             composable(Screen.Habits.route) {
-                HabitScreen()
+                HabitScreen(viewModel = habitViewModel)
             }
 
             composable(Screen.Analytics.route) {

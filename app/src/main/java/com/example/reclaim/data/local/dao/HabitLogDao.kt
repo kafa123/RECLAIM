@@ -6,7 +6,7 @@ import androidx.room3.Delete
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
-import com.example.HabitLogEntity
+import com.example.reclaim.data.local.entity.HabitLogEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao

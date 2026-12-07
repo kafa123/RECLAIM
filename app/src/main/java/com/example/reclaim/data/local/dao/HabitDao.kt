@@ -7,7 +7,8 @@ import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Update
-import com.example.HabitEntity
+
+import com.example.reclaim.data.local.entity.HabitEntity
 
 import kotlinx.coroutines.flow.Flow
 
