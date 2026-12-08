@@ -34,8 +34,8 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -46,37 +46,11 @@ import androidx.compose.ui.unit.dp
 import com.example.reclaim.core.ui.theme.ReclaimTheme
 
 
-private data class HabitUi(
-    val title: String,
-    val description: String,
-    val isCompleted: Boolean = false
-)
-
 @Composable
 fun HabitScreen(viewModel: HabitViewModel) {
-    val habits = remember {
-        mutableStateListOf(
-            HabitUi(
-                title = "Morning Routine",
-                description = "Start your day with intention"
-            ),
-            HabitUi(
-                title = "Exercise",
-                description = "Move your body for 20 minutes"
-            ),
-            HabitUi(
-                title = "Read",
-                description = "Read for at least 15 minutes"
-            ),
-            HabitUi(
-                title = "Drink Water",
-                description = "Stay hydrated throughout the day"
-            ),
-            HabitUi(
-                title = "Sleep on Time",
-                description = "Prepare for a restful night"
-            )
-        )
+    val habits by viewModel.habits.collectAsState()
+    var completedHabitIds by remember {
+        mutableStateOf<Set<Long>>(emptySet())
     }
 
     var showAddHabitDialog by remember { mutableStateOf(false) }
@@ -90,7 +64,7 @@ fun HabitScreen(viewModel: HabitViewModel) {
     var editHabitTitle by remember { mutableStateOf("") }
     var editHabitDescription by remember { mutableStateOf("") }
 
-    val completedCount = habits.count { it.isCompleted }
+    val completedCount = habits.count { it.id in completedHabitIds }
     val progress = if(habits.isEmpty()){
         0f
     }else{
@@ -241,7 +215,7 @@ fun HabitScreen(viewModel: HabitViewModel) {
                                     Text(
                                         text = habit.title,
                                         style = MaterialTheme.typography.titleMedium,
-                                        color = if (habit.isCompleted) {
+                                        color = if (habit.id in completedHabitIds) {
                                             MaterialTheme.colorScheme.primary
                                         } else {
                                             MaterialTheme.colorScheme.onSurface
@@ -299,11 +273,14 @@ fun HabitScreen(viewModel: HabitViewModel) {
                                 }
 
                                 Checkbox(
-                                    checked = habit.isCompleted,
+                                    checked = habit.id in completedHabitIds,
                                     onCheckedChange = { checked ->
-                                        habits[index] = habit.copy(
-                                            isCompleted = checked
-                                        )
+                                        completedHabitIds = if (checked){
+                                            completedHabitIds + habit.id
+                                        }else{
+                                            completedHabitIds - habit.id
+                                        }
+
                                     }
                                 )
                             }
@@ -364,11 +341,9 @@ fun HabitScreen(viewModel: HabitViewModel) {
                     TextButton(
                         onClick = {
                             if (newHabitTitle.isNotBlank()) {
-                                habits.add(
-                                    HabitUi(
-                                        title = newHabitTitle.trim(),
-                                        description = newHabitDescription.trim()
-                                    )
+                                viewModel.addHabit(
+                                    title = newHabitTitle,
+                                    description = newHabitDescription
                                 )
 
                                 showAddHabitDialog = false
@@ -438,9 +413,11 @@ fun HabitScreen(viewModel: HabitViewModel) {
                             ) {
                                 val currentHabit = habits[selectedHabitIndex]
 
-                                habits[selectedHabitIndex] = currentHabit.copy(
-                                    title = editHabitTitle.trim(),
-                                    description = editHabitDescription.trim()
+                                viewModel.updateHabit(
+                                    currentHabit.copy(
+                                        title = editHabitTitle.trim(),
+                                        description = editHabitDescription.trim()
+                                    )
                                 )
 
                                 showEditHabitDialog = false
@@ -478,7 +455,7 @@ fun HabitScreen(viewModel: HabitViewModel) {
                     TextButton(
                         onClick = {
                             if (selectedHabitIndex in habits.indices) {
-                                habits.removeAt(selectedHabitIndex)
+                                viewModel.deleteHabit(habits[selectedHabitIndex])
                             }
 
                             showDeleteDialog = false
