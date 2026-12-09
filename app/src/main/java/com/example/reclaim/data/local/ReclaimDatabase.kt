@@ -5,16 +5,20 @@ import androidx.room3.RoomDatabase
 
 import com.example.reclaim.data.local.dao.HabitDao
 import com.example.reclaim.data.local.dao.HabitLogDao
+import com.example.reclaim.data.local.entity.AbstinenceTrackerEntity
 import com.example.reclaim.data.local.entity.HabitEntity
 import com.example.reclaim.data.local.entity.HabitLogEntity
+import com.example.reclaim.data.local.entity.RelapseEntity
 
 
 @Database(
     entities = [
         HabitEntity::class,
-        HabitLogEntity::class
+        HabitLogEntity::class,
+        AbstinenceTrackerEntity::class,
+        RelapseEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class ReclaimDatabase : RoomDatabase() {
