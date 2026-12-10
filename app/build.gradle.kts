@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.room3)
 }
 
 android {
@@ -61,4 +62,8 @@ dependencies {
     ksp(libs.androidx.room3.compiler)
     implementation(libs.androidx.sqlite.bundled)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+}
+
+room3 {
+    schemaDirectory("$projectDir/schemas")
 }
