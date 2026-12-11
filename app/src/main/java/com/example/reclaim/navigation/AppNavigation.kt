@@ -20,12 +20,15 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.reclaim.data.local.DatabaseProvider
 import com.example.reclaim.data.repository.HabitRepository
+import com.example.reclaim.data.repository.RelapseRepository
 import com.example.reclaim.feature.PlaceHolderScreen
 import com.example.reclaim.feature.dashboard.DashboardScreen
 import com.example.reclaim.feature.habits.HabitScreen
 import com.example.reclaim.feature.habits.HabitViewModel
 import com.example.reclaim.feature.habits.HabitViewModelFactory
 import com.example.reclaim.navigation.Screen
+import com.example.reclaim.ui.relapse.RelapseViewModel
+import com.example.reclaim.ui.relapse.RelapseViewModelFactory
 
 @Composable
 fun ReclaimApp() {
@@ -47,6 +50,15 @@ fun ReclaimApp() {
     // Menyediakan HabitViewModel
     val habitViewModel: HabitViewModel = viewModel(
         factory = HabitViewModelFactory(habitRepository)
+    )
+    val relapseRepository = remember{
+        RelapseRepository(
+            database.abstinenceTrackerDao(),
+            database.relapseDao()
+            )
+    }
+    val relapseViewModel: RelapseViewModel = viewModel(
+        factory = RelapseViewModelFactory(relapseRepository)
     )
 
     val backStackEntry by navController.currentBackStackEntryAsState()
