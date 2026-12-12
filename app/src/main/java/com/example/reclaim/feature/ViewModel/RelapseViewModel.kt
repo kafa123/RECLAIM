@@ -29,6 +29,22 @@ class RelapseViewModel(
             initialValue = emptyList()
         )
 
+    fun calculateCurrentStreak(
+        now: Long = System.currentTimeMillis()
+    ): Long {
+        val trackerData = tracker.value
+
+        if (trackerData == null || !trackerData.isActive) {
+            return 0L
+        }
+
+        val referenceTime =
+            trackerData.lastRelapseAt ?: trackerData.startedAt
+
+        return ((now - referenceTime) / 86_400_000L)
+            .coerceAtLeast(0L)
+    }
+
     fun startTracking() {
         viewModelScope.launch {
             repository.startTracking()

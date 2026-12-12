@@ -4,15 +4,20 @@ package com.example.reclaim.ui.relapse
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
@@ -20,8 +25,15 @@ import androidx.compose.ui.unit.dp
 fun RelapseScreen(
     viewModel: RelapseViewModel
 ) {
+
     val tracker by viewModel.tracker.collectAsState()
     val relapses by viewModel.relapses.collectAsState()
+
+    var trigger by remember { mutableStateOf("") }
+    var mood by remember { mutableStateOf("") }
+    var note by remember { mutableStateOf("") }
+
+    val currentStreak = viewModel.calculateCurrentStreak()
 
     LaunchedEffect(Unit) {
         viewModel.startTracking()
@@ -45,20 +57,54 @@ fun RelapseScreen(
             Card {
                 Column(
                     modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text("Longest Streak")
+                    Text("Current Streak")
 
                     Text(
-                        text = "${tracker?.longestStreak ?: 0} days",
+                        text = "$currentStreak Days",
                         style = MaterialTheme.typography.headlineLarge
                     )
 
+                    Text("Longest Streak")
+
                     Text(
-                        text = "Total Relapses: ${relapses.size}"
+                        text = "${tracker?.longestStreak ?: 0} Days",
+                        style = MaterialTheme.typography.headlineMedium
                     )
+
+                    Text("Total Relapses: ${relapses.size}")
                 }
             }
+
+            Text(
+                text = "Record Relapse",
+                style = MaterialTheme.typography.titleLarge
+            )
+
+            OutlinedTextField(
+                value = trigger,
+                onValueChange = { trigger = it },
+                label = { Text("Trigger") },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true
+            )
+
+            OutlinedTextField(
+                value = mood,
+                onValueChange = { mood = it },
+                label = { Text("Mood") },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true
+            )
+
+            OutlinedTextField(
+                value = note,
+                onValueChange = { note = it },
+                label = { Text("Note (Optional)") },
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 3
+            )
 
             Text(
                 text = "Relapse History",
