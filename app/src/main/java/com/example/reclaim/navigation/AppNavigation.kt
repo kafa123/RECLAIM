@@ -53,6 +53,7 @@ fun ReclaimApp() {
     )
     val relapseRepository = remember{
         RelapseRepository(
+            database,
             database.abstinenceTrackerDao(),
             database.relapseDao()
             )

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -20,6 +21,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @Composable
 fun RelapseScreen(
@@ -106,6 +110,25 @@ fun RelapseScreen(
                 minLines = 3
             )
 
+            Button(
+                onClick = {
+                    viewModel.recordRelapse(
+                        trigger = trigger,
+                        mood = mood,
+                        note = note.ifBlank { null }
+                    )
+
+                    // Kosongkan form setelah disimpan
+                    trigger = ""
+                    mood = ""
+                    note = ""
+                },
+                enabled = trigger.isNotBlank() && mood.isNotBlank(),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Save Relapse")
+            }
+
             Text(
                 text = "Relapse History",
                 style = MaterialTheme.typography.titleLarge
@@ -122,7 +145,7 @@ fun RelapseScreen(
                         ) {
                             Text("Trigger: ${relapse.trigger}")
                             Text("Mood: ${relapse.mood}")
-                            Text("Time: ${relapse.occurredAt}")
+                            Text("Time: ${formatRelapseData(relapse.occurredAt)}")
                         }
                     }
                 }
@@ -130,3 +153,13 @@ fun RelapseScreen(
         }
     }
 }
+
+private fun formatRelapseData(timestamp: Long): String{
+    val formatter = SimpleDateFormat(
+        "dd MMM yyy, HH:mm",
+        Locale.getDefault()
+    )
+
+    return  formatter.format(Date(timestamp))
+}
+
