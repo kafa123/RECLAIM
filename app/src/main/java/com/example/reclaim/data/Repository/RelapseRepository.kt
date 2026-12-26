@@ -45,7 +45,9 @@ class RelapseRepository(
             val now = System.currentTimeMillis()
 
             val tracker = trackerDao.getTracker()
-                ?: AbstinenceTrackerEntity()
+                ?: AbstinenceTrackerEntity(
+                    startedAt = now
+                )
 
             val referenceTime =
                 tracker.lastRelapseAt ?: tracker.startedAt
